@@ -5,7 +5,7 @@ git_url: https://github.com/nicthbt/openwebui-nas-tools
 description: Search on NAS for information and fetch specific file content.
 license: AGPL-3.0-only
 version: 1.6.0
-required_open_webui_version: 0.10.2
+required_open_webui_version: 0.13.5
 requirements: requests, paramiko, smbprotocol
 """
 
