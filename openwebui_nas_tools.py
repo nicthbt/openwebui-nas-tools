@@ -5,7 +5,7 @@ git_url: https://github.com/nicthbt/openwebui-nas-tools
 description: Search on NAS for information and fetch specific file content.
 license: AGPL-3.0-only
 version: 1.6.0
-required_open_webui_version: 0.10.2
+required_open_webui_version: 0.13.5
 requirements: requests, paramiko, smbprotocol
 """
 
@@ -398,17 +398,17 @@ class OpenTerminalClient:
         self.server = f"http://{host}:{port}"
         self.api = {
             "CWD": __request__.app.url_path_for(
-                "proxy_terminal",
+                "proxy_machine",
                 server_id=terminal_id,
                 path="files/cwd",
             ).make_absolute_url(base_url=self.server),
             "UPLOAD": __request__.app.url_path_for(
-                "proxy_terminal",
+                "proxy_machine",
                 server_id=terminal_id,
                 path="files/upload",
             ).make_absolute_url(base_url=self.server),
             "VIEW": __request__.app.url_path_for(
-                "proxy_terminal",
+                "proxy_machine",
                 server_id=terminal_id,
                 path="files/view",
             ).make_absolute_url(base_url=self.server),
@@ -507,9 +507,16 @@ class CustomTool:
             ".ods": "application/vnd.oasis.opendocument.spreadsheet",
             ".odp": "application/vnd.oasis.opendocument.presentation",
         }
+        calendar = {
+            ".ics": "text/calendar",
+            ".ifb": "text/calendar",
+            ".vcs": "text/calendar",
+        }
         for extension, mimetype in msoffice.items():
             mimetypes.add_type(mimetype, extension)
         for extension, mimetype in libreoffice.items():
+            mimetypes.add_type(mimetype, extension)
+        for extension, mimetype in calendar.items():
             mimetypes.add_type(mimetype, extension)
 
     def _is_media(
