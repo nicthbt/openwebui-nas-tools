@@ -4,7 +4,7 @@ author: Nicolas THIBAUT
 git_url: https://github.com/nicthbt/openwebui-nas-tools
 description: Search on NAS for information and fetch specific file content.
 license: AGPL-3.0-only
-version: 1.6.1
+version: 1.6.2
 required_open_webui_version: 0.13.5
 requirements: requests, paramiko, smbprotocol
 """
@@ -373,6 +373,16 @@ class OpenTerminalClient:
     def __init__(self, __request__, __metadata__):
         self.http = requests.Session()
         self.http.cookies.update(__request__.cookies)
+
+        # Forward origin
+        origin = __request__.headers.get("Origin", None)
+        if origin is not None:
+            self.http.headers.update(
+                {
+                    "Origin": origin,
+                    "Sec-Fetch-Site": "same-origin",
+                }
+            )
 
         # Forward auth header
         authorization = __request__.headers.get("Authorization", None)
